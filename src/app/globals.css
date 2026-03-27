@@ -1,26 +1,272 @@
 @import "tailwindcss";
 
+/* ==========================================
+   CaveFy Design System — Dark + Neon
+   ========================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core palette */
+  --cave-bg-primary: #0a0b0f;
+  --cave-bg-secondary: #111318;
+  --cave-bg-tertiary: #181a22;
+  --cave-bg-card: #14161e;
+  --cave-bg-elevated: #1c1e28;
+  --cave-bg-hover: #22242e;
+
+  /* Neon accents */
+  --cave-neon-green: #00ff88;
+  --cave-neon-green-dim: #00cc6a;
+  --cave-neon-cyan: #00e5ff;
+  --cave-neon-purple: #b44aff;
+  --cave-neon-pink: #ff2d78;
+  --cave-neon-orange: #ff8a00;
+  --cave-neon-yellow: #ffd600;
+  --cave-neon-red: #ff3a3a;
+
+  /* Glow effects */
+  --cave-glow-green: 0 0 20px rgba(0, 255, 136, 0.3), 0 0 40px rgba(0, 255, 136, 0.1);
+  --cave-glow-cyan: 0 0 20px rgba(0, 229, 255, 0.3), 0 0 40px rgba(0, 229, 255, 0.1);
+  --cave-glow-purple: 0 0 20px rgba(180, 74, 255, 0.3), 0 0 40px rgba(180, 74, 255, 0.1);
+  --cave-glow-pink: 0 0 20px rgba(255, 45, 120, 0.3);
+  --cave-glow-red: 0 0 20px rgba(255, 58, 58, 0.3);
+
+  /* Text */
+  --cave-text-primary: #f0f2f5;
+  --cave-text-secondary: #8b8fa3;
+  --cave-text-tertiary: #5a5e72;
+  --cave-text-accent: var(--cave-neon-green);
+
+  /* Borders */
+  --cave-border: #1e2130;
+  --cave-border-active: #2a2d42;
+
+  /* Semantic */
+  --cave-success: #00ff88;
+  --cave-warning: #ffd600;
+  --cave-error: #ff3a3a;
+  --cave-info: #00e5ff;
+
+  /* Rarity colors */
+  --cave-rarity-common: #8b8fa3;
+  --cave-rarity-rare: #00e5ff;
+  --cave-rarity-epic: #b44aff;
+  --cave-rarity-legendary: #ffd600;
+
+  /* Priority colors */
+  --cave-priority-low: #00e5ff;
+  --cave-priority-medium: #ffd600;
+  --cave-priority-high: #ff8a00;
+  --cave-priority-urgent: #ff3a3a;
+
+  /* Spacing */
+  --cave-radius: 12px;
+  --cave-radius-sm: 8px;
+  --cave-radius-lg: 16px;
+  --cave-radius-full: 9999px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--cave-bg-primary);
+  --color-foreground: var(--cave-text-primary);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Expose as Tailwind colors */
+  --color-cave-bg: var(--cave-bg-primary);
+  --color-cave-bg-secondary: var(--cave-bg-secondary);
+  --color-cave-bg-tertiary: var(--cave-bg-tertiary);
+  --color-cave-card: var(--cave-bg-card);
+  --color-cave-elevated: var(--cave-bg-elevated);
+  --color-cave-hover: var(--cave-bg-hover);
+
+  --color-cave-neon: var(--cave-neon-green);
+  --color-cave-neon-dim: var(--cave-neon-green-dim);
+  --color-cave-cyan: var(--cave-neon-cyan);
+  --color-cave-purple: var(--cave-neon-purple);
+  --color-cave-pink: var(--cave-neon-pink);
+  --color-cave-orange: var(--cave-neon-orange);
+  --color-cave-yellow: var(--cave-neon-yellow);
+  --color-cave-red: var(--cave-neon-red);
+
+  --color-cave-text: var(--cave-text-primary);
+  --color-cave-text-secondary: var(--cave-text-secondary);
+  --color-cave-text-tertiary: var(--cave-text-tertiary);
+
+  --color-cave-border: var(--cave-border);
+  --color-cave-border-active: var(--cave-border-active);
+
+  --color-cave-success: var(--cave-success);
+  --color-cave-warning: var(--cave-warning);
+  --color-cave-error: var(--cave-error);
+  --color-cave-info: var(--cave-info);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ==========================================
+   Base Styles
+   ========================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cave-bg-tertiary) transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cave-bg-primary);
+  color: var(--cave-text-primary);
+  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================
+   Neon Glow Utilities
+   ========================================== */
+
+.glow-green {
+  box-shadow: var(--cave-glow-green);
+}
+
+.glow-cyan {
+  box-shadow: var(--cave-glow-cyan);
+}
+
+.glow-purple {
+  box-shadow: var(--cave-glow-purple);
+}
+
+.glow-pink {
+  box-shadow: var(--cave-glow-pink);
+}
+
+.glow-red {
+  box-shadow: var(--cave-glow-red);
+}
+
+.text-glow-green {
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.5), 0 0 20px rgba(0, 255, 136, 0.2);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.5), 0 0 20px rgba(0, 229, 255, 0.2);
+}
+
+.text-glow-purple {
+  text-shadow: 0 0 10px rgba(180, 74, 255, 0.5), 0 0 20px rgba(180, 74, 255, 0.2);
+}
+
+/* ==========================================
+   Card Styles
+   ========================================== */
+
+.cave-card {
+  background: var(--cave-bg-card);
+  border: 1px solid var(--cave-border);
+  border-radius: var(--cave-radius);
+  transition: all 0.2s ease;
+}
+
+.cave-card:hover {
+  border-color: var(--cave-border-active);
+  background: var(--cave-bg-elevated);
+}
+
+.cave-card-glow {
+  background: var(--cave-bg-card);
+  border: 1px solid rgba(0, 255, 136, 0.15);
+  border-radius: var(--cave-radius);
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.05), inset 0 1px 0 rgba(0, 255, 136, 0.1);
+}
+
+/* ==========================================
+   Progress Bar Animations
+   ========================================== */
+
+@keyframes progress-fill {
+  from { width: 0%; }
+}
+
+@keyframes pulse-neon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes xp-pop {
+  0% { transform: scale(0.5) translateY(0); opacity: 0; }
+  50% { transform: scale(1.2) translateY(-10px); opacity: 1; }
+  100% { transform: scale(1) translateY(-20px); opacity: 0; }
+}
+
+.animate-progress-fill {
+  animation: progress-fill 1s ease-out;
+}
+
+.animate-pulse-neon {
+  animation: pulse-neon 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 255, 136, 0.1) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-xp-pop {
+  animation: xp-pop 0.8s ease-out forwards;
+}
+
+/* ==========================================
+   Gradient Backgrounds
+   ========================================== */
+
+.gradient-green {
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.15) 0%, rgba(0, 255, 136, 0.02) 100%);
+}
+
+.gradient-cyan {
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.15) 0%, rgba(0, 229, 255, 0.02) 100%);
+}
+
+.gradient-purple {
+  background: linear-gradient(135deg, rgba(180, 74, 255, 0.15) 0%, rgba(180, 74, 255, 0.02) 100%);
+}
+
+.gradient-mesh {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0, 255, 136, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(0, 229, 255, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(180, 74, 255, 0.05) 0%, transparent 50%);
+}
+
+/* ==========================================
+   Mobile Optimizations
+   ========================================== */
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Hide scrollbar on mobile nav */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
